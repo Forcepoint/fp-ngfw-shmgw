@@ -1,0 +1,29 @@
+[ThreatProtection]
+# The hostname or IP address at which the Threat Protection API is running.
+# Port can be added at end of hostname.
+#host = myhost.com
+#host = myhost.com:5000
+#host = 1.2.3.4:4000
+
+# Whether certificate of gateway is verified or not. If yes a CA cert file is
+# required.
+# Default value is yes
+#verify_cert = yes
+
+# Controls whether json messages sent and received are shown. Default is no.
+#dump_messages = yes
+
+# If wait_all_results is enabled the API will return 204/pending until all scans have
+# a result. Default is no.
+#wait_all_results = no
+
+# scan_duration controls the time in seconds the NGFW waits before starting to
+# poll for results.
+# This should be set according to the scan duration on CheckPoint gateway.
+# Default is 240 seconds.
+#scan_duration = 240
+
+# Sets the timeout for connections to the Checkpoint Gateway
+# Default is 5 seconds. The upload timeout is set to 4 times
+# the provided timeout value.
+#timeout = 5
