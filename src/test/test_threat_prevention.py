@@ -3,7 +3,7 @@ from unittest.mock import patch, MagicMock, mock_open
 from flask import Flask, Response
 import requests
 
-from scanners.threat_protection import CheckpointThreatProtection
+from scanners.threat_prevention import CheckpointThreatPrevention
 from tp_responses import partially_found, complete_response, upload_response
 
 default_conf = {
@@ -26,19 +26,19 @@ def setup_scanner_app(wait_all_results=False, cloud_api=False):
         cloud_api: Whether to use cloud API (True) or UserCheck API (False)
     """
     app = Flask('test')
-    scanner = CheckpointThreatProtection()
+    scanner = CheckpointThreatPrevention()
 
     # Create a ConfigParser with test configuration
     config = configparser.ConfigParser()
-    config.add_section("ThreatProtection")
-    config.set("ThreatProtection", "host", default_conf["host"])
-    config.set("ThreatProtection", "key", default_conf["key"])
-    config.set("ThreatProtection", "verify_cert", "no")
-    config.set("ThreatProtection", "timeout", str(default_conf["timeout"]))
-    config.set("ThreatProtection", "dump_messages", "no")
-    config.set("ThreatProtection", "wait_all_results", "yes" if wait_all_results else "no")
-    config.set("ThreatProtection", "usercheck_api", "no" if cloud_api else "yes")
-    config.set("ThreatProtection", "scan_duration", "240")
+    config.add_section("ThreatPrevention")
+    config.set("ThreatPrevention", "host", default_conf["host"])
+    config.set("ThreatPrevention", "key", default_conf["key"])
+    config.set("ThreatPrevention", "verify_cert", "no")
+    config.set("ThreatPrevention", "timeout", str(default_conf["timeout"]))
+    config.set("ThreatPrevention", "dump_messages", "no")
+    config.set("ThreatPrevention", "wait_all_results", "yes" if wait_all_results else "no")
+    config.set("ThreatPrevention", "usercheck_api", "no" if cloud_api else "yes")
+    config.set("ThreatPrevention", "scan_duration", "240")
 
     # Mock the file open for supported_mime_types
     mime_types_content = "application/zip\n"
@@ -406,7 +406,7 @@ def test_reports_api():
     app, scanner = setup_scanner_app(cloud_api=True)
 
     with app.app_context(), \
-         patch("scanners.threat_protection._make_file_query", side_effect=file_query):
+         patch("scanners.threat_prevention._make_file_query", side_effect=file_query):
 
         with RemovedKey(complete_response, "response"):
             ret = scanner.get_reports("hashtype", "filehash")
@@ -437,12 +437,12 @@ def test_reports_api():
             assert ret.status_code == 500
             assert "full report missing" in ret.json["message"]
 
-        with patch("scanners.threat_protection._do_post", side_effect=get_report), \
-             patch("scanners.threat_protection.send_file",
+        with patch("scanners.threat_prevention._do_post", side_effect=get_report), \
+             patch("scanners.threat_prevention.send_file",
                    side_effect=check_send_file_params):
             scanner.get_reports("hashtype", "reports-filehash")
 
-            with patch("scanners.threat_protection._fetch_te_image_reports",
+            with patch("scanners.threat_prevention._fetch_te_image_reports",
                        side_effect=[(True, [])]):
                 ret = scanner.get_reports("hashtype",
                                                     "reports-filehash")

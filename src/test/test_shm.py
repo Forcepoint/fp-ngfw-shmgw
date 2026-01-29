@@ -14,6 +14,7 @@ def client():
     app.scanner = MagicMock()
     app.scanner.get_supported_file_types.return_value = ["application/zip"]
     app.scanner.get_analysis_duration.return_value = 100
+    app.scanner.config = {"dump": False}
     with app.test_client() as client:
         yield client
 
@@ -24,6 +25,7 @@ def test_get_file(client):
 
     mock_scanner = MagicMock()
     mock_scanner.query_file.return_value = {}
+    mock_scanner.config = {"dump": False}
     app.scanner = mock_scanner
 
     sha256 = "a" * 64
@@ -59,6 +61,7 @@ def test_upload_file(client):
 
     mock_scanner = MagicMock()
     mock_scanner.upload_file.return_value = {}
+    mock_scanner.config = {"dump": False}
     app.scanner = mock_scanner
 
     sha256 = "a" * 64

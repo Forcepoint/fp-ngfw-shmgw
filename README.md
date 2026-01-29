@@ -89,8 +89,8 @@ The Threat Prevention API properties are configured in the `config` file.
 The options are documented below. The host option is mandatory for the API
 gateway to work properly.
 
-    [TPAPI]
-    # The hostname or IP address at which the Threat Protection API is running.
+    [ThreatPrevention]
+    # The hostname or IP address at which the Threat Prevention API is running.
     # Port can be added at end of hostname.
     #host = myhost.com
     #host = myhost.com:5000

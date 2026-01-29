@@ -115,7 +115,7 @@ def register_scanner(name: str):
 
     Example:
         @register_scanner("checkpoint")
-        class CheckpointThreatProtection(FileScanProvider):
+        class CheckpointThreatPrevention(FileScanProvider):
             ...
     """
     def decorator(cls):

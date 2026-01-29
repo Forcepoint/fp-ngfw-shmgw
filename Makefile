@@ -16,12 +16,12 @@ clean:
 	rm -rf $(VENV)
 
 tests: venv
-	cd src/ && ../$(VENV)/bin/python -m pytest -s --cov=scanners.threat_protection \
+	cd src/ && ../$(VENV)/bin/python -m pytest -s --cov=scanners.threat_prevention \
 	--cov=shm --cov=shm_response --cov-fail-under=90
 
 pylint: venv
 	cd src/ && ../$(VENV)/bin/pylint --output-format=colorized \
 	--disable=C0114,C0116,W0107 --fail-under=9.5 \
-	--ignore-patterns="test_.*\.py",".#*" .
+	--ignore-patterns="test_.*\.py" .
 
 .PHONY: tests clean pylint run-dev-server

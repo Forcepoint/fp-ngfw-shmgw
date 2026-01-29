@@ -2,18 +2,18 @@
 import configparser
 import io
 from unittest.mock import patch, mock_open
-from scanners.threat_protection import CheckpointThreatProtection
+from scanners.threat_prevention import CheckpointThreatPrevention
 
 
 def test_configure_basic():
     """Test basic configuration."""
     config = configparser.ConfigParser()
-    config.add_section("ThreatProtection")
-    config.set("ThreatProtection", "host", "test.example.com")
+    config.add_section("ThreatPrevention")
+    config.set("ThreatPrevention", "host", "test.example.com")
 
-    scanner = CheckpointThreatProtection()
+    scanner = CheckpointThreatPrevention()
 
-    with patch("builtins.open", side_effect=FileNotFoundError("threat_protection_mime_types")):
+    with patch("builtins.open", side_effect=FileNotFoundError("threat_prevention_mime_types")):
         try:
             scanner.configure(config)
             assert False, "Should have raised ValueError"
@@ -24,13 +24,13 @@ def test_configure_basic():
 def test_configure_with_key():
     """Test configuration with UserCheck API key."""
     config = configparser.ConfigParser()
-    config.add_section("ThreatProtection")
-    config.set("ThreatProtection", "host", "test.example.com")
-    config.set("ThreatProtection", "usercheck_api", "yes")
-    config.set("ThreatProtection", "key", "test_key")
-    config.set("ThreatProtection", "verify_cert", "no")
+    config.add_section("ThreatPrevention")
+    config.set("ThreatPrevention", "host", "test.example.com")
+    config.set("ThreatPrevention", "usercheck_api", "yes")
+    config.set("ThreatPrevention", "key", "test_key")
+    config.set("ThreatPrevention", "verify_cert", "no")
 
-    scanner = CheckpointThreatProtection()
+    scanner = CheckpointThreatPrevention()
 
     mime_types_content = "application/zip\n# comment\n"
     with patch("builtins.open", mock_open(read_data=mime_types_content)):
@@ -43,12 +43,12 @@ def test_configure_with_key():
 def test_configure_port_warning():
     """Test configuration warning with port and cloud API."""
     config = configparser.ConfigParser()
-    config.add_section("ThreatProtection")
-    config.set("ThreatProtection", "host", "test.example.com:8080")
-    config.set("ThreatProtection", "usercheck_api", "no")
-    config.set("ThreatProtection", "verify_cert", "no")
+    config.add_section("ThreatPrevention")
+    config.set("ThreatPrevention", "host", "test.example.com:8080")
+    config.set("ThreatPrevention", "usercheck_api", "no")
+    config.set("ThreatPrevention", "verify_cert", "no")
 
-    scanner = CheckpointThreatProtection()
+    scanner = CheckpointThreatPrevention()
 
     mime_types_content = "application/zip\n"
     with patch("builtins.open", mock_open(read_data=mime_types_content)):

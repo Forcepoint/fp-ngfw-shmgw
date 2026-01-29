@@ -5,6 +5,6 @@ package automatically registers all available scanners with the registry.
 """
 
 # Import all scanner implementations to trigger registration
-from . import threat_protection
+from . import threat_prevention
 
-__all__ = ['threat_protection']
+__all__ = ['threat_prevention']

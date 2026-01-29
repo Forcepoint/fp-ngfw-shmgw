@@ -134,15 +134,15 @@ Save your scanner implementation in `src/scanners/myscanner.py`, then add it to
 `src/scanners/__init__.py`:
 
 ```python
-from . import threat_protection
+from . import threat_prevention
 from . import myscanner  # Add your scanner module
 
-__all__ = ['threat_protection', 'myscanner']
+__all__ = ['threat_prevention', 'myscanner']
 ```
 
-See `scanners/threat_protection.py` for a complete reference implementation.
+See `scanners/threat_prevention.py` for a complete reference implementation.
 
-See `threat_protection.py` for a complete reference implementation.
+See `threat_prevention.py` for a complete reference implementation.
 
 [flask-link]: https://flask.palletsprojects.com/en/stable/
 [gunicorn-link]: https://gunicorn.org/

@@ -1,4 +1,4 @@
-"""Threat Protection API client for Checkpoint scanning services."""
+"""Threat Prevention API client for Checkpoint scanning services."""
 
 import base64
 import configparser
@@ -39,12 +39,12 @@ _severity_to_reputation = {
 }
 
 class TPParseError(Exception):
-    """Exception for Threat Protection API response parsing errors."""
+    """Exception for Threat Prevention API response parsing errors."""
     def __init__(self, msg):
         self.shm_response = shm.internal_server_error(msg)
 
 class TPResponse():
-    """Parser for Threat Protection API responses."""
+    """Parser for Threat Prevention API responses."""
     def __init__(self, json_response):
         response_object = json_response.get("response")
 
@@ -359,9 +359,9 @@ def _get_reports_for_te_images(te_images, filehash):
                      download_name=filehash + "_report.zip")
 
 
-@register_scanner("ThreatProtection")
-class CheckpointThreatProtection(FileScanProvider):
-    """Checkpoint Threat Protection API implementation."""
+@register_scanner("ThreatPrevention")
+class CheckpointThreatPrevention(FileScanProvider):
+    """Checkpoint Threat Prevention API implementation."""
 
     def __init__(self):
         """Initialize scanner (config will be set via configure())."""
@@ -372,7 +372,7 @@ class CheckpointThreatProtection(FileScanProvider):
 
         Stores all configuration internally in self.config.
         """
-        section = "ThreatProtection"
+        section = "ThreatPrevention"
 
         # Set defaults
         default_config = {
@@ -407,7 +407,7 @@ class CheckpointThreatProtection(FileScanProvider):
                     self.config["cert"] = "../gw-ca-certificate.pem"
 
             mime_types_file = os.path.join(os.path.dirname(__file__),
-                                           "threat_protection_mime_types")
+                                           "threat_prevention_mime_types")
             with open(mime_types_file, "r", encoding="utf-8") as f:
                 supported_types = [l.strip() for l in f
                                    if not l.strip().startswith("#")]

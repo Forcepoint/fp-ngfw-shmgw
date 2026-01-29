@@ -1,5 +1,5 @@
-[ThreatProtection]
-# The hostname or IP address at which the Threat Protection API is running.
+[ThreatPrevention]
+# The hostname or IP address at which the Threat Prevention API is running.
 # Port can be added at end of hostname.
 #host = myhost.com
 #host = myhost.com:5000
